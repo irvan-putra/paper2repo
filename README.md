@@ -116,6 +116,23 @@ python pdf_to_code.py paper.pdf
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
+## Roadmap
+
+### 📊 Current Status
+
+
+✅ **Proof of Concept Complete**
+- PDF text extraction working
+- Basic code generation functional
+- Test suite generation
+- Complete repository export
+
+🚧 **In Development**
+- AWS Bedrock integration for better AI
+- Web UI with three-pane layout
+- Advanced provenance tracking
+- Sandboxed code execution
+
 ## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
@@ -138,20 +155,3 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 Built with AI assistance (Instinct, AWS Kiro, Amazon Q Developer and others). Not everything has been reviewed by Irvan.
 
-
-## Roadmap
-
-### 📊 Current Status
-
-
-✅ **Proof of Concept Complete**
-- PDF text extraction working
-- Basic code generation functional
-- Test suite generation
-- Complete repository export
-
-🚧 **In Development**
-- AWS Bedrock integration for better AI
-- Web UI with three-pane layout
-- Advanced provenance tracking
-- Sandboxed code execution
