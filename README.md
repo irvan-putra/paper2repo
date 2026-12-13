@@ -43,20 +43,6 @@ python test_model.py  # Run tests
 - Clear provenance linking between code and paper
 - Support for simple to moderate ML papers
 
-## 📊 Current Status
-
-✅ **Proof of Concept Complete**
-- PDF text extraction working
-- Basic code generation functional
-- Test suite generation
-- Complete repository export
-
-🚧 **In Development**
-- AWS Bedrock integration for better AI
-- Web UI with three-pane layout
-- Advanced provenance tracking
-- Sandboxed code execution
-
 ## 🏗️ Architecture
 
 ```
@@ -151,3 +137,21 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ---
 
 Built with AI assistance (Instinct, AWS Kiro, Amazon Q Developer and others). Not everything has been reviewed by Irvan.
+
+
+## Roadmap
+
+### 📊 Current Status
+
+
+✅ **Proof of Concept Complete**
+- PDF text extraction working
+- Basic code generation functional
+- Test suite generation
+- Complete repository export
+
+🚧 **In Development**
+- AWS Bedrock integration for better AI
+- Web UI with three-pane layout
+- Advanced provenance tracking
+- Sandboxed code execution
