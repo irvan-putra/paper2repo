@@ -120,9 +120,7 @@ python pdf_to_code.py paper.pdf
 ## 📚 Documentation
 
 - [Architecture Overview](docs/architecture.md)
-- [API Documentation](docs/api.md)
 - [Development Guide](docs/development.md)
-- [Deployment Guide](docs/deployment.md)
 
 ## 🤝 Contributing
 
