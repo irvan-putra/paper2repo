@@ -125,15 +125,16 @@ python generated_your_paper/test_model.py
 3. Add the provider's configuration beside the `use_aws` flag in `DemoPaper2Code`.
 
 #### New Output Format
-1. Add format option to `save_output()`
-2. Create format-specific templates
-3. Update CLI arguments
-4. Add tests for new format
+1. Write the new format in `save_output()`, beside the files it writes today: `analysis.json`,
+   `structure.json`, the main module, `test_model.py`, `requirements.txt` and `README.md`.
+2. Extend `main()` if the format needs an argument. It takes one today, the PDF path.
+3. There is no hand-written test suite to add to, so a test for the new format would be the
+   first one, beside the generated tests pytest already collects.
 
 ## Debugging
 
 ### Common Issues
-1. **PDF parsing fails**: Try different PDF library (pdfplumber, pymupdf)
+1. **PDF parsing fails**: PyPDF2 is the only PDF library installed. pdfplumber and pymupdf are commented out in `requirements.txt`, so using one means uncommenting it and installing again.
 2. **AWS credentials**: Check `aws sts get-caller-identity`
 3. **Generated code errors**: Review paper analysis quality
 4. **Import errors**: Verify all dependencies installed
@@ -175,7 +176,7 @@ Planned:
 - [ ] React frontend
 
 ### Phase 4: Production 📋
-- [ ] Sandboxed execution
+- [ ] Sandboxed execution (issue #4)
 - [ ] Multi-user support
-- [ ] API endpoints
+- [ ] A documented, versioned API: `app.py` already serves `/`, `/upload`, `/download/<path>` and `/status`, so what is missing is a contract around those routes rather than any endpoint at all
 - [ ] Cloud deployment
