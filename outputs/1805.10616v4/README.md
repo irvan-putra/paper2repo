@@ -1,11 +1,12 @@
 # Dynamic Network Model from Partial Observations
 
 ## Overview
-Generated implementation of the method described in the paper.
+A scaffold generated from the paper's text: three linear layers with dropout, not an
+implementation of the method the paper describes.
 
-**Method**: Neural Network
+**Method detected in the text**: Neural Network
 
-**Architecture**: Recurrent neural network with memory cells
+**Architecture detected in the text**: Recurrent neural network with memory cells
 
 ## Files
 - `model.py`: Main implementation
