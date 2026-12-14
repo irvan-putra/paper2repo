@@ -85,8 +85,8 @@ class NeuralNetworkModel(nn.Module):
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Python 3.11+
-- AWS credentials (for Bedrock integration)
+- Python 3. No interpreter version is pinned in the repository: `requirements.txt` pins the packages, not Python.
+- AWS credentials, only if you want the Bedrock path
 - Git
 
 ### Installation
@@ -109,8 +109,10 @@ python pdf_to_code.py paper.pdf
 
 ## 📚 Documentation
 
-- [Architecture Overview](docs/architecture.md)
-- [Development Guide](docs/development.md)
+- [Architecture Overview](docs/architecture.md): the pipeline, the two paths and the demo as they are today
+- [Development Guide](docs/development.md): setup, testing, code structure and the roadmap
+
+Plans for a larger service, none of them built here: [paper2repo_architecture.md](docs/paper2repo_architecture.md), [paper2repo_complete_spec.md](docs/paper2repo_complete_spec.md), [paper2repo_task_plan.md](docs/paper2repo_task_plan.md), [paper2repo_v1_plan.md](docs/paper2repo_v1_plan.md).
 
 ## 🤝 Contributing
 
