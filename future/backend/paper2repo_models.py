@@ -1,4 +1,7 @@
 # backend/app/models/database.py
+# Sketch for a larger service, not part of this repository.
+# Nothing here is imported by the demo, and the `app.*` imports below do not exist here.
+# See docs/paper2repo_architecture.md for the design this belongs to.
 from sqlalchemy import Column, String, Text, Integer, Float, Boolean, DateTime, JSON, ForeignKey
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import relationship
