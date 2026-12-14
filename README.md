@@ -132,11 +132,11 @@ python pdf_to_code.py paper.pdf
 - Test suite generation
 - Complete repository export
 
-🚧 **In Development**
-- AWS Bedrock integration for better AI
-- Web UI with three-pane layout
-- Advanced provenance tracking
-- Sandboxed code execution
+💡 **Ideas**
+- AWS Bedrock integration for better AI. Tracked as issue #1.
+- Web UI with three-pane layout. Tracked as issue #2.
+- Advanced provenance tracking. Tracked as issue #3.
+- Sandboxed code execution. Tracked as issue #4.
 
 ## 📄 License
 
