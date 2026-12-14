@@ -5,12 +5,12 @@
 ### Prerequisites
 - Python 3.11+
 - Git
-- AWS CLI (optional, for Bedrock integration)
+- AWS credentials, optional, for the Bedrock path (the AWS CLI is one way to set them)
 
 ### Local Development
 ```bash
 # Clone repository
-git clone https://github.com/your-username/paper2repo.git
+git clone https://github.com/irvan-putra/paper2repo.git
 cd paper2repo
 
 # Create virtual environment
