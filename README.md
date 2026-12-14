@@ -53,10 +53,15 @@ PDF Upload → Parser → Planner → Generator → Verifier → Export
 
 ## 🛠️ Tech Stack
 
-- **Backend**: Python, FastAPI, PostgreSQL
-- **AI**: Amazon Bedrock (Claude), AWS Q Developer
-- **Frontend**: React, TypeScript, Tailwind CSS
-- **Infrastructure**: Docker, AWS services
+Everything below is in the repository; there is no other service behind it.
+
+- **Backend**: Python and Flask 3.0 (`app.py`, `requirements.txt`)
+- **Frontend**: one Jinja template, `templates/index.html`, with Tailwind CSS loaded from a CDN
+- **PDF parsing**: PyPDF2 3.0.1 (`pdf_to_code.py`)
+- **AI**: Amazon Bedrock with Claude through `boto3` when AWS credentials are found, otherwise the heuristic analysis and the template generator (`pdf_to_code.py`)
+- **Generated code**: PyTorch and NumPy, the two the generated templates import
+- **Storage**: files on disk under `uploads/` and `outputs/`; no database
+- **Running it**: `./run_demo.sh` makes a virtualenv, installs `requirements.txt` and starts Flask on port 5000. There is no Dockerfile.
 
 ## 📝 Example Output
 
