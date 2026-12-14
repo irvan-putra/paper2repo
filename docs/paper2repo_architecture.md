@@ -1,18 +1,26 @@
 # Paper2Repo System Architecture
 
+> **Design document, not a description of the repository.** It describes a service that has
+> not been built: a FastAPI backend, PostgreSQL and Redis, S3 storage, a React frontend,
+> Docker sandboxes and a provenance database. None of that exists here. What exists today is
+> `pdf_to_code.py`, which extracts text with PyPDF2, produces one PyTorch module from a
+> template or from Bedrock, writes five fixed smoke tests and saves the files to a folder,
+> and `app.py`, one Flask page that uploads a PDF and downloads the result as a ZIP. For what
+> the code does, read `architecture.md`. This file is the plan for something larger.
+
 ## Overview
-Paper2Repo converts ML research papers into runnable, provenance-linked repositories in <10 minutes with >60% success rate.
+The service described here would convert a research paper into a runnable, provenance-linked repository in under ten minutes, aiming at a success rate above 60%. Neither number has been measured: the demo in this repository records no timing and no success rate.
 
 ## System Architecture
 
-### Core Pipeline
+### The pipeline this design assumes
 ```
 PDF Upload → Parser → Planner → Generator → Verifier → Export
      ↓         ↓        ↓         ↓         ↓        ↓
   Storage   Embeddings Structure  Code    Tests   Repo
 ```
 
-### Tech Stack
+### Planned tech stack
 - **Backend**: Python FastAPI
 - **Frontend**: React with WebSocket for real-time updates
 - **Database**: PostgreSQL for metadata, Redis for caching
@@ -20,7 +28,7 @@ PDF Upload → Parser → Planner → Generator → Verifier → Export
 - **Containers**: Docker for sandboxed execution
 - **LLM**: OpenAI/Anthropic APIs with fallback models
 
-## Core Services
+## Planned services
 
 ### 1. PDF Processing Service
 ```python
@@ -88,7 +96,7 @@ class ProvenanceTracker:
         pass
 ```
 
-## Database Schema
+## Planned database schema
 
 ### Core Tables
 ```sql
@@ -139,7 +147,7 @@ CREATE TABLE user_interactions (
 );
 ```
 
-## API Design
+## Planned API
 
 ### REST Endpoints
 ```python
@@ -193,7 +201,7 @@ GET /api/provenance/source-to-code
 }
 ```
 
-## Frontend Architecture
+## Planned frontend
 
 ### Component Structure
 ```
@@ -213,7 +221,7 @@ App/
     └── ProvenanceService/   # Link management
 ```
 
-## Deployment Architecture
+## Planned deployment
 
 ### Container Setup
 ```yaml
@@ -242,7 +250,7 @@ services:
     read_only: true
 ```
 
-### Monitoring & Metrics
+### Planned monitoring and metrics
 ```python
 # Key metrics to track
 METRICS = {
@@ -255,7 +263,7 @@ METRICS = {
 }
 ```
 
-## Security Considerations
+## Planned security posture
 
 ### Sandboxed Execution
 - Ephemeral containers with no network access
@@ -269,7 +277,7 @@ METRICS = {
 - Secure storage with encryption
 - Session-based access control
 
-## Performance Optimizations
+## Planned performance work
 
 ### Caching Strategy
 - Paper embeddings cached for 30 days
@@ -281,7 +289,7 @@ METRICS = {
 - Module generation in parallel
 - Queue-based job processing
 
-## Error Handling & Recovery
+## Planned error handling
 
 ### Failure Modes
 1. **PDF parsing failure** → Manual text input fallback
@@ -296,4 +304,4 @@ METRICS = {
 - Clear error messaging with suggested actions
 - Manual intervention points for complex cases
 
-This architecture supports all requirements: <10min processing, >60% success rate, provenance tracking, real-time UI, and scalable deployment for 20-30 concurrent labs.
+This design is meant to reach under ten minutes per paper, above 60% success, provenance tracking, a real-time UI and 20-30 concurrent labs. None of it has been built or measured.
