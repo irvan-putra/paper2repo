@@ -31,7 +31,6 @@ python test_model.py  # Run tests
 ## ✨ Features
 
 - **PDF to Code**: Extract ML methods and generate runnable Python implementations
-- **Provenance Tracking**: Link generated code back to paper sections
 - **Automated Testing**: Generate smoke tests for validation
 - **AWS Integration**: Use Amazon Bedrock for high-quality code generation
 - **Complete Repos**: Export with README, tests, and documentation
@@ -46,9 +45,9 @@ python test_model.py  # Run tests
 ## 🏗️ Architecture
 
 ```
-PDF Upload → Parser → Planner → Generator → Verifier → Export
-     ↓         ↓        ↓         ↓         ↓        ↓
-  Storage   Analysis  Structure  Code    Tests   Repo
+PDF Upload → Parser → Planner → Generator → Export
+     ↓         ↓        ↓          ↓         ↓
+  Storage   Analysis  Structure  Code, tests  Repo
 ```
 
 ## 🛠️ Tech Stack
