@@ -1,7 +1,14 @@
 # Paper2Repo: Complete Project Specification
 
+> **Specification for a service that has not been built.** Everything here is a target or a
+> plan: the personas, the numbers, the tech stack (FastAPI, PostgreSQL, Redis, S3, React,
+> Docker), the timeline and the go-to-market. What exists in this repository is the proof of
+> concept described in `architecture.md`: PDF text extraction, one generated PyTorch module,
+> five fixed smoke tests, and a single-page Flask demo. Where a sentence below reads as a
+> description of the present, it is describing that planned service.
+
 ## Executive Summary
-Paper2Repo enables ML researchers to upload a research paper (PDF + supplements) and instantly generate a runnable, provenance-linked repository with tests and verification loops. Target: <10 minutes from upload to working baseline.
+The service specified here would let ML researchers upload a research paper and generate a runnable, provenance-linked repository with tests and verification loops. Target: under ten minutes from upload to a working baseline.
 
 ## Product Vision
 **"From paper to runnable repo in 10 minutes"**
@@ -31,7 +38,7 @@ Transform Maria's traditional hours-long process of deciphering methods, tracing
 - **Efficiency**: <30 lines edited per repo median
 - **Reach**: 20-30 active alpha lab deployments by Q-end
 
-## Core User Stories
+## Core user stories for that service
 
 ### Researcher (Maria)
 *"As a grad student, I upload an arXiv PDF and, within minutes, get a runnable repo with smoke tests and clear documentation of what came from where."*
@@ -77,21 +84,21 @@ Transform Maria's traditional hours-long process of deciphering methods, tracing
 
 ## Technical Architecture
 
-### System Components
+### Planned system components
 ```
 PDF Upload → Parser → Planner → Generator → Verifier → Export
      ↓         ↓        ↓         ↓         ↓        ↓
   Storage   Embeddings Structure  Code    Tests   Repo
 ```
 
-### Tech Stack
+### Planned tech stack
 - **Backend**: Python FastAPI, PostgreSQL, Redis
 - **Frontend**: React with WebSocket real-time updates
 - **Storage**: S3-compatible object storage
 - **Execution**: Docker containers for sandboxed testing
 - **LLM**: OpenAI/Anthropic APIs with fallback models
 
-### Key Services
+### Planned services
 1. **PDF Processor**: Parse and extract structured content
 2. **Repo Planner**: Infer module structure and mapping
 3. **Code Generator**: Generate modules with provenance tracking
