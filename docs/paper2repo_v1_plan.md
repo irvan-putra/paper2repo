@@ -1,4 +1,8 @@
 # Paper2Repo v1 MVP Implementation Plan
+
+> **Implementation plan for a service that has not been built.** The weeks, the team size and
+> the deliverables are a plan, not a record. Nothing in this file is in the repository; the
+> proof of concept that is here is described in `architecture.md`.
 **Timeline: 8-12 weeks | Team: 2-3 people (1 product/UX, 1-2 engineering)**
 
 ## v1 Core MVP Deliverables
