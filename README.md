@@ -1,6 +1,6 @@
 # Paper2Repo
 
-Proof of concept: convert ML research papers into runnable, provenance-linked repositories. The target is under 10 minutes per paper; this is early-stage and not everything works end to end yet - see **Current Status** below.
+Proof of concept: turn a research paper's PDF into a runnable Python repository. The target is under 10 minutes per paper; this is early-stage and not everything works end to end yet - see **Current Status** below.
 
 ## 🚀 Quick Demo
 
@@ -32,8 +32,8 @@ python test_model.py  # Run tests
 
 - **PDF to Code**: Extract ML methods and generate runnable Python implementations
 - **Automated Testing**: Generate smoke tests for validation
-- **AWS Integration**: Use Amazon Bedrock for high-quality code generation
-- **Complete Repos**: Export with README, tests, and documentation
+- **AWS Integration**: an Amazon Bedrock path with Claude that switches on when AWS credentials are found, with the heuristic generator as the fallback
+- **Complete Repos**: export with a README, tests, requirements, and the analysis and structure as JSON
 
 ## 🎯 Goals
 
@@ -64,7 +64,7 @@ Everything below is in the repository; there is no other service behind it.
 
 ## 📝 Example Output
 
-From paper "Dynamic Network Model from Partial Observations":
+From paper "Dynamic Network Model from Partial Observations", the committed run in `outputs/1805.10616v4/`:
 
 ```python
 class NeuralNetworkModel(nn.Module):
@@ -149,11 +149,10 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 📞 Contact
 
 - **Issues**: [GitHub Issues](https://github.com/irvan-putra/paper2repo/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/irvan-putra/paper2repo/discussions)
 
 ---
 
-**Transform ML research reproducibility. From paper to runnable repo in 10 minutes.** 🎯
+**Target: a runnable repository in under 10 minutes per paper.** 🎯
 
 ---
 
