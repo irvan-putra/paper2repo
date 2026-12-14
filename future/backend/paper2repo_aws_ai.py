@@ -1,4 +1,7 @@
 # backend/app/services/ai/aws_ai_service.py
+# Sketch for a larger service, not part of this repository.
+# Nothing here is imported by the demo, and the `app.*` imports below do not exist here.
+# See docs/paper2repo_architecture.md for the design this belongs to.
 import boto3
 import json
 from typing import Dict, List, Optional
