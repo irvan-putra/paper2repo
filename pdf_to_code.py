@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Demo Paper2Repo: Convert PDF to code (with fallback to heuristics)
-Usage: python pdf_to_code_fixed.py 1805.10616v4.pdf
+Usage: python pdf_to_code.py <paper.pdf>
 """
 
 import sys
@@ -700,8 +700,8 @@ This code was automatically generated from the research paper using {'AWS Bedroc
 
 def main():
     if len(sys.argv) != 2:
-        print("Usage: python pdf_to_code_fixed.py <pdf_file>")
-        print("Example: python pdf_to_code_fixed.py 1805.10616v4.pdf")
+        print("Usage: python pdf_to_code.py <pdf_file>")
+        print("Example: python pdf_to_code.py 1805.10616v4.pdf")
         sys.exit(1)
     
     pdf_file = sys.argv[1]
