@@ -204,4 +204,4 @@
 - **Product**: 30% (requirements, user testing)
 - **Content**: 30% (documentation, onboarding)
 
-This plan delivers Maria's complete 10-minute journey from PDF upload to runnable repo with all core features in 8-12 weeks.
+This plan is meant to deliver the 10-minute journey from PDF upload to runnable repo, with the core features, in 8-12 weeks. It has not been started.
