@@ -154,7 +154,7 @@ python -c "import pstats; pstats.Stats('profile.stats').sort_stats('cumulative')
 - [x] Repository export
 
 ### Phase 2: AI Integration 🚧
-- [ ] AWS Bedrock integration
+- [x] AWS Bedrock integration in the code: `pdf_to_code.py` calls Bedrock with Claude when its `use_aws` flag is on, and falls back to the heuristic analysis when the flag is off or a call fails. It has never been run against a real AWS account, so turning it on and recording a real run is what remains. Tracked as issue #1.
 - [ ] Improved paper analysis
 - [ ] Better code quality
 - [ ] Provenance tracking
