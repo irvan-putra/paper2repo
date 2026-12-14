@@ -20,11 +20,9 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 # Install dependencies
 pip install -r requirements.txt
 
-# Run tests
-python -m pytest
-
-# Test with sample paper
-python pdf_to_code.py sample_paper.pdf
+# There is no hand-written test suite; see the Testing section below
+# Run a conversion on a paper you have
+python pdf_to_code.py your_paper.pdf
 ```
 
 ### AWS Integration (Optional)
@@ -37,24 +35,35 @@ aws configure
 # - Claude 3 Sonnet
 # - Claude 3 Haiku
 
-# Test AWS integration
-python pdf_to_code.py sample_paper.pdf
+# Run a conversion with the Bedrock path on
+python pdf_to_code.py your_paper.pdf
 ```
+
+No run against a real AWS account is recorded in this repository. The one committed
+sample, `outputs/1805.10616v4/`, matches the heuristic path.
 
 ## Code Structure
 
 ```
 paper2repo/
-├── pdf_to_code.py          # Main conversion script
+├── app.py                  # Flask demo: upload a PDF, see the generated files
+├── templates/index.html    # The one page the demo serves
+├── run_demo.sh             # Makes a virtualenv, installs, starts the demo
+├── pdf_to_code.py          # The conversion pipeline
 ├── requirements.txt        # Dependencies
 ├── docs/                   # Documentation
-├── tests/                  # Test files
-├── examples/               # Sample papers and outputs
-└── future/                 # Planned components
-    ├── backend/            # FastAPI backend
-    ├── frontend/           # React frontend
-    └── infrastructure/     # Docker, K8s configs
+├── examples/               # One committed sample output, no sample papers
+│   ├── README.md
+│   └── sample_output/      # analysis, structure, model, tests, requirements
+├── outputs/                # Committed runs, e.g. outputs/1805.10616v4/
+├── future/                 # Backend sketches for a larger service, not imported
+│   └── backend/            # paper2repo_aws_ai.py, paper2repo_models.py
+└── old-details.md          # Earlier repo details, kept for the record
 ```
+
+Planned, and not in the tree because it does not exist: a FastAPI backend, a React
+frontend, a PostgreSQL schema, and Docker or Kubernetes configuration. The two files
+under `future/backend/` are sketches of the first two and are imported by nothing.
 
 ## Key Classes
 
@@ -69,27 +78,22 @@ Main conversion class with methods:
 
 ## Testing
 
-### Unit Tests
+### What exists
+
+There is no hand-written test suite in this repository. `requirements.txt` installs
+pytest, black and flake8, and `python -m pytest` from the root collects the two
+generated sample tests, `examples/sample_output/test_model.py` and
+`outputs/1805.10616v4/test_model.py`. Both import `torch`, so they run only where
+PyTorch is installed, and both test generated code rather than this repository's own.
+
+### A real run
 ```bash
-# Run all tests
-python -m pytest
+# Convert a paper you have
+python pdf_to_code.py your_paper.pdf
 
-# Run specific test
-python -m pytest tests/test_pdf_extraction.py
-
-# Run with coverage
-python -m pytest --cov=pdf_to_code
-```
-
-### Integration Tests
-```bash
-# Test with sample papers
-python pdf_to_code.py examples/sample_paper.pdf
-
-# Verify generated code works
-cd generated_sample_paper/
-python model.py
-python test_model.py
+# Look at what it wrote, then run the generated tests
+ls generated_your_paper/
+python generated_your_paper/test_model.py
 ```
 
 ## Contributing
@@ -113,10 +117,12 @@ python test_model.py
 ### Adding New Features
 
 #### New AI Provider
-1. Create new service class in `ai_services/`
-2. Implement standard interface methods
-3. Add configuration options
-4. Update main converter to use new provider
+1. Work in `pdf_to_code.py`: `_call_bedrock()` is the only place a model is called
+   today, and `_analyze_with_bedrock()`, `_generate_structure_with_bedrock()` and
+   `_generate_code_with_bedrock()` are the three places its output is used.
+2. Keep the heuristic fallback working, since it is what runs when no credentials
+   are found.
+3. Add the provider's configuration beside the `use_aws` flag in `DemoPaper2Code`.
 
 #### New Output Format
 1. Add format option to `save_output()`
@@ -133,10 +139,9 @@ python test_model.py
 4. **Import errors**: Verify all dependencies installed
 
 ### Logging
-```python
-import logging
-logging.basicConfig(level=logging.DEBUG)
-```
+
+The converter prints its progress to stdout; there is no logging configuration in the
+code, so setting one up would mean adding it to `pdf_to_code.py`.
 
 ### Profiling
 ```bash
@@ -154,16 +159,20 @@ python -c "import pstats; pstats.Stats('profile.stats').sort_stats('cumulative')
 - [x] Repository export
 
 ### Phase 2: AI Integration 🚧
-- [x] AWS Bedrock integration in the code: `pdf_to_code.py` calls Bedrock with Claude when its `use_aws` flag is on, and falls back to the heuristic analysis when the flag is off or a call fails. It has never been run against a real AWS account, so turning it on and recording a real run is what remains. Tracked as issue #1.
+- [x] AWS Bedrock integration in the code: `pdf_to_code.py` calls Bedrock with Claude when its `use_aws` flag is on, and falls back to the heuristic analysis when the flag is off or a call fails. No run against a real AWS account is recorded in this repository, and the one committed sample matches the heuristic path. Running it and recording a real run is what remains. Tracked as issue #1.
 - [ ] Improved paper analysis
 - [ ] Better code quality
 - [ ] Provenance tracking
 
-### Phase 3: Web Interface 📋
-- [ ] React frontend
-- [ ] Three-pane layout
+### Phase 3: Web Interface
+Built: `app.py` is a Flask app serving one page, `templates/index.html`: upload a PDF,
+read the generated files, download them as a ZIP. `run_demo.sh` starts it on port 5000.
+
+Planned:
+- [ ] Three-pane layout (issue #2)
 - [ ] Real-time processing
 - [ ] Interactive debugging
+- [ ] React frontend
 
 ### Phase 4: Production 📋
 - [ ] Sandboxed execution
