@@ -101,7 +101,7 @@ pip install -r requirements.txt
 # Convert a paper (demo mode)
 python pdf_to_code.py paper.pdf
 
-# With AWS Bedrock (better quality)
+# With the Bedrock path on (needs AWS credentials)
 export AWS_ACCESS_KEY_ID=your_key
 export AWS_SECRET_ACCESS_KEY=your_secret
 python pdf_to_code.py paper.pdf
