@@ -254,12 +254,14 @@ import numpy as np
 
 class {class_name}(nn.Module):
     """
-    Implementation of {method} from paper: {title}
-    
-    Architecture: {analysis.get('architecture', 'Standard neural network')}
-    
-    Based on the paper's methodology and implementation hints:
-    {analysis.get('implementation_hints', 'Standard implementation')}
+    Scaffold generated from the text of: {title}
+
+    This is not an implementation of the paper's method. The layers below are fixed,
+    three linear layers with dropout, and they are here to be replaced.
+
+    Method detected in the text: {method}
+    Architecture detected in the text: {analysis.get('architecture', 'Standard neural network')}
+    Implementation hints detected in the text: {analysis.get('implementation_hints', 'Standard implementation')}
     """
     
     def __init__(self, input_dim=784, hidden_dim=256, output_dim=10, dropout_rate=0.1):
@@ -613,11 +615,12 @@ if __name__ == "__main__":
         readme = f"""# {analysis.get('title', 'Generated Code')}
 
 ## Overview
-Generated implementation of the method described in the paper.
+A scaffold generated from the paper's text: three linear layers with dropout, not an
+implementation of the method the paper describes.
 
-**Method**: {analysis.get('main_method', 'Unknown')}
+**Method detected in the text**: {analysis.get('main_method', 'Unknown')}
 
-**Architecture**: {analysis.get('architecture', 'Standard neural network')}
+**Architecture detected in the text**: {analysis.get('architecture', 'Standard neural network')}
 
 ## Files
 - `{main_module}`: Main implementation
