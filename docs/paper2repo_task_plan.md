@@ -1,5 +1,10 @@
 # Paper2Repo MVP Task Implementation Plan
 
+> **Task plan for a service that has not been built.** The checkboxes are unchecked because
+> none of this work has started: FastAPI services, a PostgreSQL schema, a React app, a job
+> queue, sandboxes and an alpha programme. The repository holds a proof of concept only,
+> described in `architecture.md`.
+
 ## High-Level Sequence (Dependency-Optimized)
 
 ### Phase 1: Foundation (Weeks 1-2)
