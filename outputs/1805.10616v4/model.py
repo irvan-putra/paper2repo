@@ -8,12 +8,14 @@ import numpy as np
 
 class NeuralNetworkModel(nn.Module):
     """
-    Implementation of Neural Network from paper: Dynamic Network Model from Partial Observations
-    
-    Architecture: Recurrent neural network with memory cells
-    
-    Based on the paper's methodology and implementation hints:
-    Use modern deep learning framework
+    Scaffold generated from the text of: Dynamic Network Model from Partial Observations
+
+    This is not an implementation of the paper's method. The layers below are fixed,
+    three linear layers with dropout, and they are here to be replaced.
+
+    Method detected in the text: Neural Network
+    Architecture detected in the text: Recurrent neural network with memory cells
+    Implementation hints detected in the text: Use modern deep learning framework
     """
     
     def __init__(self, input_dim=784, hidden_dim=256, output_dim=10, dropout_rate=0.1):
