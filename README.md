@@ -84,6 +84,9 @@ class NeuralNetworkModel(nn.Module):
 
 ## 🚀 Getting Started
 
+After cloning, run `sh ci/install-hooks.sh` once, so the identity check runs
+before every commit.
+
 ### Prerequisites
 - Python 3. No interpreter version is pinned in the repository: `requirements.txt` pins the packages, not Python.
 - AWS credentials, only if you want the Bedrock path
