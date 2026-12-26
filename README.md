@@ -142,6 +142,8 @@ Plans for a larger service, none of them built here: [paper2repo_architecture.md
 - Advanced provenance tracking. Tracked as issue #3.
 - Sandboxed code execution. Tracked as issue #4.
 
+- [#5 The download route zips any filesystem path it is given, and the demo runs a debug server open to the network](https://github.com/irvan-putra/paper2repo/issues/5)
+
 ## 📄 License
 
 This project is licensed under the GNU Affero General Public License v3.0 - see the [LICENSE](LICENSE) file for details.
@@ -162,4 +164,3 @@ This project is licensed under the GNU Affero General Public License v3.0 - see 
 ---
 
 Built with AI assistance (Instinct, AWS Kiro, Amazon Q Developer and others). Not everything has been reviewed by Irvan.
-
